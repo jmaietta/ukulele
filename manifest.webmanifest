@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "My first ukulele",
+  "short_name": "Ukulele",
+  "description": "Learn to tune, strum and play three songs on the ukulele.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffb3c1",
+  "theme_color": "#ffb3c1",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
