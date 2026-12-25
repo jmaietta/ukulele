@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My first ukulele</title>
+<meta name="claude:search" content="Interactive beginner ukulele tutorial for kids. Tap strings to tune by ear, see and hear the chords C, Am, F and G7, practice strumming patterns with a moving beat, play along with three easy songs and tick off a seven-day plan. Pink, violet and turquoise page with a large drawn ukulele. Also called a uke lesson or learn-to-play guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffb3c1,#2a1a4a);--ink:light-dark(#2a1a4a,#ffeaf0);--card:light-dark(#fff7f5,#3d2a66);--sea:light-dark(#3b2470,#1b1034);--hot:#0b7d77;--line:light-dark(#2a1a4a,#ffeaf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(30px,4.4vw,40px)}h3{font-size:22px}
+p{margin:0 0 14px;max-width:62ch}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1100px;margin:auto}
+.sea{background:var(--sea);color:#fff1f4}.pale{background:var(--card)}
+button{font:800 17px Nunito,sans-serif;min-height:48px;padding:8px 20px;border:2px solid currentColor;border-radius:14px;background:transparent;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+svg{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button[aria-pressed=true],button.go{background:var(--hot);border-color:var(--hot);color:#fff}
+:focus-visible{outline:3px solid #1c8fe0;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+input[type=range]{width:100%;max-width:320px;height:44px;accent-color:var(--hot)}
+.sea input[type=range]{accent-color:#7fe3d4}
+label{font-weight:700}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:620px}.three button{padding:8px 6px;line-height:1.2}
+.bar{display:grid;grid-template-columns:auto minmax(0,320px);gap:6px 24px;align-items:center;justify-content:start}.bar button{min-height:56px;min-width:170px}.bar input{display:block;height:36px}
+@media(max-width:620px){.three button{font-size:15px}.bar{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important;gap:16px}.bar button{min-width:0;padding:8px}.bar label{font-size:15px;white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:0 24px}.ha{align-self:end}.hero svg{grid-area:1/2/3/3}
+.top{padding-bottom:0}.hero svg{display:block;width:100%;max-width:430px;margin:auto}
+#say{font-weight:700;min-height:3.2em}
+.str{cursor:pointer}.str line{transition:stroke .15s}.str.on line.s{stroke:#7fe3d4;stroke-width:5}
+@media(max-width:620px){
+.top{padding-top:20px}.hero{display:flex;flex-direction:column}.hb{order:2}.hero svg{order:1;flex:none}.ha p{margin:0}h1{margin-bottom:6px}
+#pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}#pick button{padding:8px 0;font-size:20px}
+.hero svg{width:min(100%,330px);height:clamp(250px,42svh,370px)}
+.hb{background:var(--card);margin:0 calc(-1*max(5vw,16px));padding:16px max(5vw,16px) 20px;position:relative}
+#say{margin:0;min-height:3.1em}.hb .row{display:grid;grid-template-columns:1fr 1.35fr;margin:12px 0}.hb button{padding:8px}#snd{font-size:15px;margin:0}
+}
+</style>
+<header class="band top"><div class="in hero">
+<div class="ha"><h1>My first ukulele</h1>
+<p>Four strings, four chords and three songs. Pick a chord to see where your fingers go, then hear it.</p>
+<div class="row" id="pick"></div>
+</div>
+<div class="hb"><p id="say" aria-live="polite"></p>
+<div class="row"><button class="go" id="strum">Strum it</button><button id="slow">One string at a time</button></div>
+<p id="snd">You can tap the strings too. No sound? Turn the volume up and switch silent mode off.</p></div>
+<svg id="uke" viewBox="0 0 360 590" preserveAspectRatio="xMidYMin slice" role="img" aria-label="A ukulele with its parts labelled and finger spots marked"></svg>
+</div></header>
+
+<section class="band sea"><style>
+.hold{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:20px}@media(max-width:860px){.hold,#cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}.hold p{margin:0}
+</style><div class="in"><h2>Get comfy first</h2>
+<div class="hold">
+<div><h3>Sit up tall</h3><p>Rest the ukulele against your tummy, with the neck pointing a little bit up.</p></div>
+<div><h3>Hug it gently</h3><p>Your strumming arm holds the body against you. It should stay put without a tight squeeze.</p></div>
+<div><h3>Thumb behind</h3><p>Your other hand holds the neck. Thumb goes on the back, fingers curl over the front.</p></div>
+<div><h3>Use fingertips</h3><p>Press just behind the metal fret, not on top of it. Short nails on that hand help a lot.</p></div>
+</div></div></section>
+
+<section class="band"><style>
+#tune{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+#tune button{background:var(--card);border-color:var(--line);padding:16px 4px;font-size:15px;line-height:1.3}
+#tune b{display:block;font:600 clamp(38px,8vw,64px)/1.1 Fredoka,sans-serif}
+#tune button.on{background:var(--hot);color:#fff}
+</style><div class="in"><h2>Tune it every time you play</h2>
+<p>Tap a letter to hear the right note, then pluck the same string on your ukulele. Turn its peg slowly until the two sounds match.</p>
+<div id="tune"></div>
+<p>If yours sounds too low, tighten the string. If it sounds too high, loosen it. Go a tiny bit at a time, and ask a grown-up to help the first few times. A clip-on tuner makes this much easier.</p>
+<p><b>Remember the strings:</b> Good Cats Eat Apples. New strings stretch, so they go out of tune a lot for the first week or two. That's normal.</p>
+</div></section>
+
+<section class="band pale"><style>
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:22px}
+#cards svg{width:150px;display:block;margin:0 0 8px -14px}#cards>div{display:flex;flex-direction:column}#cards button{margin-top:auto}#cards h3{font-size:36px;margin:0}@media(max-width:620px){#cards{gap:36px 20px!important}#cards p{font-size:16px;line-height:1.4}#tune{gap:8px!important}#tune button{font-size:13px;padding:12px 2px}.hold{gap:22px 20px!important}.hold p{font-size:16px;line-height:1.45}}
+</style><div class="in"><h2>Learn four chords, easiest first</h2>
+<p>In the pictures, the ukulele is standing up and facing you. Finger 1 is your pointer, 2 is your middle finger and 3 is your ring finger. An open circle means play that string without pressing it.</p>
+<div id="cards"></div>
+<p style="margin-top:24px"><b>Sounds buzzy?</b> Move your finger closer to the fret and press a bit harder. <b>Sounds like a thud?</b> Another finger is probably touching that string.</p>
+<p><b>Sore fingertips?</b> That happens to everyone at the start. Take a break, and they'll toughen up in a few weeks.</p>
+</div></section>
+
+<section class="band sea"><style>
+#beats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:20px 0;max-width:760px}
+#beats div{text-align:center;border-radius:12px;padding:10px 0;font-weight:800}
+#beats svg{display:block;width:100%;max-width:46px;height:64px;margin:auto}
+#beats .on{background:#7fe3d4;color:#2a1a4a}
+</style><div class="in"><h2>Strum with a loose wrist</h2>
+<p>Brush down with the nail of your pointer finger, and back up with its fingertip. Strum near where the neck meets the body. Keep your hand moving like you're shaking off water, even when you miss the strings.</p>
+<div class="row three" id="pats"></div><div id="beats"></div>
+<div class="bar"><button class="go" id="play">Start the beat</button><div><label for="bpm">Speed: <span id="bpmv"></span> a minute</label><input type="range" id="bpm" min="50" max="120" step="5" value="70"></div></div>
+<p style="margin-top:18px">It plays whichever chord you picked last. Say the counts out loud: one, two, and, three, four, and.</p>
+</div></section>
+
+<section class="band"><style>
+#sbar{position:sticky;bottom:0;background:var(--bg);padding:10px 0 max(10px,env(safe-area-inset-bottom,0px))}#song{scroll-margin-top:12px;background:var(--card);border-radius:20px;padding:clamp(16px,3vw,32px);margin:18px 0}
+.ln{display:flex;flex-wrap:wrap;gap:4px 6px;margin-bottom:12px}
+.sg{padding:4px 8px;border-radius:10px;font-size:clamp(18px,2.6vw,23px);line-height:1.3}
+.sg b{display:block;font:600 18px Fredoka,sans-serif;color:light-dark(#0b6f6a,#7fe3d4)}
+@media(max-width:400px){#song{padding:16px 10px}.ln{gap:4px 2px}.sg{padding:4px 5px;font-size:17px}}
+.sg.on{background:var(--hot);color:#fff}.sg.on b{color:#fff}
+</style><div class="in"><h2>Play a real song</h2>
+<p>Change chords when you see a new name above the words. One down strum on every beat is all you need.</p>
+<p>You'll hear four clicks, then the page plays the chords while you sing. If you miss a change, keep strumming and catch the next one.</p>
+<div><div class="row three" id="songs"></div><div id="song"></div>
+<div class="bar" id="sbar"><button class="go" id="splay">Play along</button><div><label for="sbpm">Speed: <span id="sbpmv"></span> a minute</label><input type="range" id="sbpm" min="40" max="130" step="5" value="65"></div></div>
+</div></div></section>
+
+<section class="band pale"><style>
+#plan{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:6px 32px}
+#plan label{display:flex;gap:14px;padding:12px 0;font-weight:400;cursor:pointer}
+#plan input{flex:none;width:30px;height:30px;accent-color:var(--hot);margin:0}#plan b{display:block}
+#plan :checked+span{text-decoration:line-through;opacity:.7}
+</style><div class="in"><h2>Ten minutes a day for one week</h2>
+<p>A little every day works better than one long go. Tick each day off when you've done it.</p>
+<ul id="plan"></ul><p id="done" aria-live="polite" style="font-weight:800"></p>
+<p style="font-size:14px;margin-top:28px">Sounds are real nylon-string guitar recordings from <a href="https://github.com/Makefully-Studios/tonejs-instruments" style="color:inherit">tonejs-instruments</a> by N. Brosowsky, <a href="https://creativecommons.org/licenses/by/3.0/" style="color:inherit">CC BY 3.0</a>, retuned and trimmed for this page.</p>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),
+S=[['G',392],['C',261.63],['E',329.63],['A',440]],X=[135,165,195,225],
+C={C:{f:[0,0,0,3],n:[0,0,0,3],t:'Ring finger on the A string, 3rd fret. Just one finger!'},
+Am:{f:[2,0,0,0],n:[2,0,0,0],t:'Middle finger on the G string, 2nd fret. Also just one finger.'},
+F:{f:[2,0,1,0],n:[2,0,1,0],t:'Start with Am and keep that finger down. Add your pointer on the E string, 1st fret.'},
+G7:{f:[0,2,1,2],n:[0,2,1,3],t:'Pointer on E, 1st fret. Middle on C, 2nd fret. Ring on A, 2nd fret. It makes a little triangle.'}};
+const get=(k,d)=>{try{return localStorage.getItem('uke-'+k)??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('uke-'+k,v)}catch{}};
+let ctx,chord='C';const bufs={};
+const audio=()=>{ctx??=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state!=='running')ctx.resume();return ctx};
+// Real nylon-string recordings, one clip per note, named by MIDI number
+Promise.all([60,62,64,65,67,69,71,72].map(async m=>{const r=await fetch(`sounds/${m}.mp3`);if(!r.ok)throw r.status;bufs[m]=await new OfflineAudioContext(1,1,44100).decodeAudioData(await r.arrayBuffer())})).catch(()=>{$('snd').textContent='The sounds could not load. Check the internet connection and open the page again.'});
+const ringing={};
+function pluck(f,t,v=.5,str=f){
+  const b=bufs[Math.round(69+12*Math.log2(f/440))];if(!b)return;
+  const old=ringing[str];if(old){old.g.gain.setTargetAtTime(0,t,.012);old.s.stop(t+.12)} // a string can only ring once at a time
+  const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;g.gain.value=v;s.connect(g).connect(ctx.destination);s.start(t);ringing[str]={s,g};
+}
+function click(t){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=1100;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.07)}
+const wob=(i,ms)=>setTimeout(()=>{const e=document.querySelector(`.str[data-i="${i}"]`);e?.classList.add('on');setTimeout(()=>e?.classList.remove('on'),260)},ms);
+function strum(c,t,up,gap=.016,v=.62){(up?[3,2,1]:[0,1,2,3]).forEach((i,k)=>{pluck(S[i][1]*2**(C[c].f[i]/12),t+k*gap,v*(.88+Math.random()*.16),i);wob(i,(t-ctx.currentTime+k*gap)*1000)})}
+
+// Big ukulele
+const fy=n=>98+n*62;
+function drawUke(){
+  const c=C[chord],lab=(x,y,t,a='start')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="16" font-weight="800" fill="var(--ink)">${t}</text>`;
+  $('uke').innerHTML=`
+<path d="M180 338C110 326 52 352 50 408c-1 32 14 42 8 66C48 508 14 530 14 600h332c0-70-34-92-44-126-6-24 9-34 8-66-2-56-60-82-130-70Z" fill="#8a4419"/>
+<path d="M180 350c-62-10-114 12-116 60-1 30 14 40 8 66-9 34-42 56-44 124h304c-2-68-35-90-44-124-6-26 9-36 8-66-2-48-54-70-116-60Z" fill="#c8712c"/>
+<path d="M240 354c36 6 54 28 56 56 1 30-14 40-8 66 9 34 42 56 44 124h-46c0-70-34-84-40-124-6-44 24-70-6-122Z" fill="#b05d20"/>
+<circle cx="180" cy="478" r="52" fill="#ffe2a3"/><circle cx="180" cy="478" r="44" fill="#3a1a0a"/>
+<path d="M118 92 108 24q0-14 14-12 58 14 116 0 14-2 14 12l-10 68Z" fill="#8a4419"/>
+${[[104,34],[106,64],[256,34],[254,64]].map(([x,y])=>`<rect x="${x-14}" y="${y-8}" width="28" height="16" rx="8" fill="#fff6dd" stroke="#3a1a0a" stroke-width="2"/>`).join('')}
+<path d="M120 92h120v332H120Z" fill="#4a2412"/><path d="M226 92h14v332h-14Z" fill="#371808"/>
+<rect x="116" y="90" width="128" height="9" rx="3" fill="#fff6dd"/>
+${[1,2,3,4,5].map(n=>`<rect x="120" y="${fy(n)-2}" width="120" height="4" fill="#d9c9a4"/>`).join('')}
+${S.map((s,i)=>`<g class="str" data-i="${i}"><rect x="${X[i]-15}" y="96" width="30" height="490" fill="transparent"/><line class="s" x1="${X[i]}" x2="${X[i]}" y1="94" y2="590" stroke="#fff6dd" stroke-width="3"/><path d="M${X[i]} 94 ${i<2?116+i*8:244-(3-i)*8} ${i%3?34:64}" stroke="#fff6dd" stroke-width="2"/></g>`).join('')}
+${S.map((s,i)=>c.f[i]?`<g pointer-events="none"><circle cx="${X[i]}" cy="${fy(c.f[i])-27}" r="16" fill="#0b7d77" stroke="#fff" stroke-width="2.5"/><text x="${X[i]}" y="${fy(c.f[i])-21}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">${c.n[i]}</text></g>`:'').join('')}
+${lab(282,40,'Pegs')}${lab(256,100,'Nut')}${[1,2,3].map(n=>lab(106,fy(n)-21,'Fret '+n,'end')).join('')}${lab(256,228,'Neck')}
+<text x="262" y="535" font-size="16" font-weight="800" fill="#fff" pointer-events="none">Sound</text><text x="262" y="554" font-size="16" font-weight="800" fill="#fff" pointer-events="none">hole</text>`;
+}
+$('uke').addEventListener('click',e=>{const g=e.target.closest('.str');if(!g)return;const i=+g.dataset.i;audio();pluck(S[i][1]*2**(C[chord].f[i]/12),ctx.currentTime,.8,i);wob(i,0)});
+$('pick').innerHTML=Object.keys(C).map(c=>`<button data-c="${c}">${c}</button>`).join('');
+function setChord(c){chord=c;drawUke();$('say').textContent=C[c].t;document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c))}
+$('pick').onclick=e=>{const c=e.target.dataset.c;if(c){setChord(c);audio();strum(c,ctx.currentTime+.03)}};
+$('strum').onclick=()=>{audio();strum(chord,ctx.currentTime+.03)};
+$('slow').onclick=()=>{audio();strum(chord,ctx.currentTime+.03,false,.6,.75)};
+
+// Tuning
+$('tune').innerHTML=S.map((s,i)=>`<button data-i="${i}"><b>${s[0]}</b>${['nearest your chin','2nd string','3rd string','nearest the floor'][i]}</button>`).join('');
+$('tune').onclick=e=>{const b=e.target.closest('button');if(!b)return;audio();for(let k=0;k<3;k++)pluck(S[b.dataset.i][1],ctx.currentTime+.03+k*1.6,.9,b.dataset.i);b.classList.add('on');setTimeout(()=>b.classList.remove('on'),4600)};
+
+// Chord cards
+$('cards').innerHTML=Object.entries(C).map(([k,c])=>`<div><h3>${k}</h3><svg viewBox="0 0 150 170" role="img" aria-label="${k} chord diagram">
+<rect x="30" y="34" width="90" height="6" fill="var(--ink)"/>${[1,2,3,4].map(n=>`<path d="M30 ${36+n*30}h90" stroke="var(--ink)" stroke-width="2"/>`).join('')}
+${S.map((s,i)=>{const x=30+i*30,f=c.f[i];return`<path d="M${x} 36v120" stroke="var(--ink)" stroke-width="2"/><text x="${x}" y="${f?28:14}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">${s[0]}</text>`+(f?`<circle cx="${x}" cy="${21+f*30}" r="12" fill="#0b7d77"/><text x="${x}" y="${26+f*30}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${c.n[i]}</text>`:`<circle cx="${x}" cy="25" r="5" fill="none" stroke="var(--ink)" stroke-width="2"/>`)}).join('')}</svg>
+<p>${c.t}</p><button data-c="${k}">Hear ${k}</button></div>`).join('');
+$('cards').onclick=e=>{const c=e.target.dataset.c;if(c){setChord(c);audio();strum(c,ctx.currentTime+.03)}};
+
+// One shared beat keeper
+let timer,stopFn;
+function stop(){clearInterval(timer);timer=null;stopFn?.();stopFn=null}
+function run(step,len,onStop){stop();audio();stopFn=onStop;let n=0,nt=ctx.currentTime+.1;
+  timer=setInterval(()=>{if(nt<ctx.currentTime-.3)nt=ctx.currentTime+.05;while(timer&&nt<ctx.currentTime+.12){if(step(n++,nt)===false){const w=timer;setTimeout(()=>{if(timer===w)stop()},Math.max(0,(nt-ctx.currentTime)*1000));clearInterval(timer);return}nt+=len()}},25)}
+const later=(t,fn)=>{const w=timer;setTimeout(()=>{if(timer===w)fn()},Math.max(0,(t-ctx.currentTime)*1000))};
+
+// Strumming
+const P=[['All down','D.D.D.D.'],['Down, down-up','D.DUD.DU'],['Island strum','D.DU.UDU']];let pat=0;
+function drawPat(){$('beats').innerHTML=[...P[pat][1]].map((d,i)=>`<div><svg viewBox="0 0 46 64" aria-label="${d==='D'?'down':d==='U'?'up':'miss'}">${d==='.'?'<circle cx="23" cy="32" r="4" fill="currentColor" opacity=".5"/>':`<path d="M23 8v44M9 38l14 16 14-16" ${d==='U'?'transform="rotate(180 23 32)"':''} fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`}</svg>${i%2?'and':i/2+1}</div>`).join('');
+$('pats').innerHTML=P.map((p,i)=>`<button data-p="${i}" aria-pressed="${i===pat}">${p[0]}</button>`).join('')}
+$('pats').onclick=e=>{const p=e.target.dataset.p;if(p){pat=+p;drawPat()}};
+$('play').onclick=()=>{if($('play').dataset.on)return stop();
+  run((n,t)=>{const i=n%8,d=P[pat][1][i];if(d!=='.')strum(chord,t,d==='U',.014,d==='U'?.38:.62);later(t,()=>[...$('beats').children].forEach((e,k)=>e.classList.toggle('on',k===i)))},()=>30/$('bpm').value,
+  ()=>{$('play').textContent='Start the beat';delete $('play').dataset.on;[...$('beats').children].forEach(e=>e.classList.remove('on'))});
+  $('play').textContent='Stop';$('play').dataset.on=1};
+
+// Songs: [chord, words, beats]
+const tw=[[['C','Twinkle, twinkle,',4],['F','little',2],['C','star,',2]],[['F','how I',2],['C','wonder',2],['G7','what you',2],['C','are.',2]]],
+mid=a=>[['C',a[0],2],['F',a[1],2],['C',a[2],2],['G7',a[3],2]],
+SG=[{b:'Row Your Boat',n:'Row, Row, Row Your Boat',i:'One chord the whole way through, so you can think about your strumming.',l:[[['C','Row, row, row your boat,',4]],[['C','gently down the stream.',4]],[['C','Merrily, merrily, merrily, merrily,',4]],[['C','life is but a dream.',4]]]},
+{b:'Twinkle',n:'Twinkle, Twinkle, Little Star',i:'Three chords, and they change quickly. Go slowly at first.',l:[...tw,mid(['Up a-','bove the','world so','high,']),mid(['like a','diamond','in the','sky.']),...tw]},
+{b:'Jingle Bells',n:'Jingle Bells',i:'The chorus. Each chord lasts at least four beats, so there is time to get ready.',l:[[['C','Jingle bells, jingle bells, jingle all the way.',16]],[['F','Oh what fun it',4],['C','is to ride in a',4],['G7','one-horse open sleigh, hey!',8]],[['C','Jingle bells, jingle bells, jingle all the way.',16]],[['F','Oh what fun it',4],['C','is to ride in a',4],['G7','one-horse open',4],['C','sleigh!',4]]]}];
+let song=0;
+function drawSong(){const s=SG[song];$('songs').innerHTML=SG.map((x,i)=>`<button data-s="${i}" aria-pressed="${i===song}">${x.b}</button>`).join('');
+  $('song').innerHTML=`<h3>${s.n}</h3><p>${s.i}</p>`+s.l.map(l=>`<div class="ln">${l.map(([c,w])=>`<span class="sg"><b>${c}</b>${w}</span>`).join('')}</div>`).join('')}
+$('songs').onclick=e=>{const s=e.target.dataset.s;if(s){stop();song=+s;drawSong()}};
+$('splay').onclick=()=>{if($('splay').dataset.on)return stop();
+  const q=[];SG[song].l.flat().forEach(([c,,b],k)=>{for(let j=0;j<b;j++)q.push([c,k])});const el=[...document.querySelectorAll('.sg')];
+  run((n,t)=>{if(n<4){click(t);return}const x=q[n-4];if(!x)return false;strum(x[0],t);later(t,()=>el.forEach((e,k)=>e.classList.toggle('on',k===x[1])))},()=>60/$('sbpm').value,
+  ()=>{$('splay').textContent='Play along';delete $('splay').dataset.on;el.forEach(e=>e.classList.remove('on'))});
+  $('splay').textContent='Stop';if(innerWidth<=620)$('song').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('splay').dataset.on=1};
+
+for(const id of['bpm','sbpm']){const e=$(id),show=()=>$(id+'v').textContent=e.value;e.value=get(id,e.value);show();e.oninput=()=>{show();put(id,e.value)}}
+
+const D=[['Day 1: say hello','Learn the string names, tune up, then strum all the strings open.'],['Day 2: C','Play C until every string rings clearly. Try “Row, Row, Row Your Boat”.'],['Day 3: Am','Swap between C and Am, four strums on each.'],['Day 4: F','Go from Am to F and back. Your middle finger never moves.'],['Day 5: G7','Build the triangle, let go, and build it again ten times.'],['Day 6: quick changes','Count how many times you can swap C and F in one minute.'],['Day 7: show time','Play “Jingle Bells” or “Twinkle” for somebody you love.']];
+$('plan').innerHTML=D.map((d,i)=>`<li><label for="d${i}"><input type="checkbox" id="d${i}"><span><b>${d[0]}</b>${d[1]}</span></label></li>`).join('');
+const cnt=()=>{const n=document.querySelectorAll('#plan :checked').length;$('done').textContent=n===7?'All seven days done. You play the ukulele now!':n?`${n} of 7 days done.`:''};
+D.forEach((d,i)=>{const e=$('d'+i);e.checked=get('d'+i,'')==='1';e.onchange=()=>{put('d'+i,e.checked?'1':'');cnt()}});
+cnt();setChord('C');drawPat();drawSong();
+}
+</script></body></html>
